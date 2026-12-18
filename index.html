@@ -848,7 +848,7 @@
   }
   .gallery-item{
     position:relative; overflow:hidden; background:var(--bg-2); cursor:pointer;
-    aspect-ratio:3/2;
+    aspect-ratio:1/1;
   }
   .gallery-item img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(0.22,1,0.36,1)}
   .gallery-item:hover img{transform:scale(1.06)}
@@ -893,7 +893,7 @@
     background:var(--bg-2); border:1px solid var(--line-2);
     display:grid; place-items:center; text-decoration:none;
     transition:border-color .3s, background .3s;
-    aspect-ratio:3/2;
+    aspect-ratio:1/1;
   }
   .gallery-view-all:hover{border-color:var(--lime); background:rgba(199,255,63,0.05)}
   .gallery-view-all-inner{display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--ink)}
@@ -1264,13 +1264,12 @@
   }
   .insta-btn:hover{border-color:rgba(199,255,63,.35);color:var(--ink);background:rgba(199,255,63,.05)}
   .insta-btn svg{width:15px;height:15px;flex-shrink:0}
-  .insta-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    gap:20px;align-items:start;
-  }
+  /* Masonry via CSS columns: each post stacks right under the previous one */
+  .insta-grid{columns:3;column-gap:20px}
   /* ── Instagram embed wrapper ── */
   .insta-embed-wrap{
     width:100%;overflow:hidden;
+    break-inside:avoid;margin-bottom:20px;
     border-radius:16px;
     box-shadow:0 4px 24px rgba(0,0,0,.45);
     transition:transform .35s cubic-bezier(.22,1,.36,1),
@@ -1288,12 +1287,13 @@
     border:none!important;box-shadow:none!important;
   }
   @media(max-width:1020px){
-    .insta-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+    .insta-grid{columns:2;column-gap:16px}
+    .insta-embed-wrap{margin-bottom:16px}
   }
   @media(max-width:600px){
     .insta-inner{padding:0 20px}
     .insta-feed{padding:60px 0}
-    .insta-grid{grid-template-columns:1fr;gap:16px}
+    .insta-grid{columns:1}
   }
 
   /* ── Schedule "add to calendar" button ───────────────────────────── */
