@@ -2744,16 +2744,23 @@
     }, { threshold: 0 }).observe(document.querySelector('.athletes'));
   }
 
-  // Load athletes from Supabase; rebuild slides if admin has saved data
+  // Load athletes: render the browser-cached copy instantly, then refresh from
+  // Supabase and re-render only if the admin changed something.
   (async () => {
+    const render = raw => {
+      const athletes = JSON.parse(raw);
+      if (athletes && athletes.length) { _rebuildAfSlider(athletes); applyLang(currentLang); }
+    };
+    let cached = null;
+    try { cached = localStorage.getItem('pf_athletes_cache'); if (cached) render(cached); } catch(e) { cached = null; }
     try {
       const { data } = await _sb.from('settings').select('value').eq('key','pf_athletes').maybeSingle();
-      if (data?.value) {
-        const athletes = JSON.parse(data.value);
-        if (athletes && athletes.length) { _rebuildAfSlider(athletes); applyLang(currentLang); }
+      if (data?.value && data.value !== cached) {
+        render(data.value);
+        try { localStorage.setItem('pf_athletes_cache', data.value); } catch(e) {}
       }
     } catch(e) {}
-    _afInit();
+    _afInit();  // once, after the final render (it binds listeners to the current slides)
   })();
 
   // ── Coaches section (data-driven; falls back to hardcoded markup) ────

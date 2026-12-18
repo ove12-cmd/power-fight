@@ -1861,7 +1861,7 @@
     const reader = new FileReader();
     reader.onload = async e => {
       // Compress like gallery uploads — raw phone photos would bloat pf_athletes
-      _pendingAthPhoto = await _compressImage(e.target.result);
+      _pendingAthPhoto = await _compressImage(e.target.result, 900);
       document.getElementById('ath-photo-preview').src = _pendingAthPhoto;
       document.getElementById('ath-photo-preview-wrap').style.display = '';
     };
